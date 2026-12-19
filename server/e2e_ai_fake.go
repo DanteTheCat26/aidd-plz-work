@@ -68,8 +68,8 @@ func (ai *e2eFakeAI) Reply(_ context.Context, history []DialogueMessage, _ strin
 	return "That sounds great!", nil
 }
 
-func (ai *e2eFakeAI) ReplyWithOptions(_ context.Context, history []DialogueMessage, transcript string, options TurnOptions) (string, error) {
-	reply, err := ai.Reply(context.Background(), history, transcript)
+func (ai *e2eFakeAI) ReplyWithOptions(ctx context.Context, history []DialogueMessage, transcript string, options TurnOptions) (string, error) {
+	reply, err := ai.Reply(ctx, history, transcript)
 	if err != nil {
 		return "", err
 	}
